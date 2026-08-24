@@ -36,19 +36,37 @@ function renderProjects(filter, containerAttr) {
     return;
   }
 
+  // helper لتأمين المسارات اللي فيها عربي و &
+  const enc = (s) => {
+    if (!s) return '';
+    try { return encodeURI(s).replace(/&/g, '%26').replace(/#/g, '%23'); } catch(e){ return s; }
+  };
+
   container.innerHTML = filtered.map((p, i) => {
-    /* ─── صورة الغلاف مباشرة (موثوقة) — الصور المكسورة بيتحط ليها بديل أنيق تلقائيًا ─── */
-    const mediaHTML = p.cover
-      ? `<img src="${p.cover}" class="project-img" alt="${p.title}" loading="lazy" decoding="async">`
+    /* ─── صورة الغلاف + فيديو hover (لو موجود) ─── */
+    const hasVideo = !!(p.video || (p.gallery && p.gallery.some(s => /\.mp4$/i.test(s))));
+    const primaryVideo = p.video || (p.gallery ? p.gallery.find(s => /\.mp4$/i.test(s)) : null);
+    const poster = p.cover || '';
+    const imgHTML = p.cover
+      ? `<img src="${enc(p.cover)}" class="project-img" alt="${p.title}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling && (this.nextElementSibling.style.display='flex')">`
       : '';
+    const videoHTML = primaryVideo
+      ? `<video class="project-video" data-rk-card-video src="${enc(primaryVideo)}" poster="${enc(poster)}" muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display='none'"></video>`
+      : '';
+    const badgeHTML = primaryVideo ? `<span class="project-video-badge">▶ فيديو</span>` : '';
+    const fallbackHTML = !p.cover ? `<div class="project-img-fallback" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);color:var(--gold);font-weight:800;font-size:18px;">${p.title.slice(0,2)}</div>` : '';
 
     return `
     <a href="project.html?id=${encodeURIComponent(p.id)}"
-       class="project-card reveal"
+       class="project-card${hasVideo ? ' has-video' : ''} reveal"
+       data-video="${primaryVideo || ''}"
        style="animation-delay:${(i % 6) * 60}ms">
       <div class="project-card-media">
-        ${mediaHTML}
+        ${imgHTML}
+        ${videoHTML}
+        ${fallbackHTML}
         ${p.category ? `<span class="project-category-badge">${p.category}</span>` : ''}
+        ${badgeHTML}
         <span class="project-card-cta">عرض المشروع ←</span>
       </div>
       <div class="project-info">
@@ -112,6 +130,110 @@ function buildFilterBar(discipline) {
   });
 }
 
+/* ─── Card Video Hover Engine — إصلاح شامل ─── */
+function initCardVideos() {
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const cards = document.querySelectorAll('.project-card.has-video');
+  cards.forEach(card => {
+    if (card.dataset.rkVideoBound) return;
+    card.dataset.rkVideoBound = '1';
+    const video = card.querySelector('video[data-rk-card-video]');
+    const img = card.querySelector('.project-img');
+    const badge = card.querySelector('.project-video-badge');
+    if (!video) return;
+
+    // تأكد من muted للـ autoplay policy
+    video.muted = true;
+    video.playsInline = true;
+
+    let playing = false;
+    const showVideo = () => {
+      video.style.opacity = '1';
+      video.classList.add('rk-video-ready');
+      if (img) img.style.opacity = '0';
+      if (badge) badge.textContent = '❚❚ إيقاف';
+    };
+    const hideVideo = () => {
+      video.style.opacity = '0';
+      video.classList.remove('rk-video-ready');
+      if (img) img.style.opacity = '';
+      if (badge) badge.textContent = '▶ فيديو';
+      video.pause();
+      try { video.currentTime = 0; } catch(e){}
+      playing = false;
+    };
+    const playVideo = () => {
+      if (playing) return;
+      // حمّل لو لسه
+      if (video.readyState < 2) {
+        try { video.load(); } catch(e){}
+      }
+      const p = video.play();
+      if (p && p.then) {
+        p.then(() => { playing = true; showVideo(); }).catch(() => {
+          // autoplay blocked — حاول مرة تانية muted
+          video.muted = true;
+          video.play().then(() => { playing = true; showVideo(); }).catch(()=>{});
+        });
+      } else {
+        playing = true;
+        showVideo();
+      }
+    };
+
+    if (!isTouch) {
+      // Desktop hover
+      card.addEventListener('mouseenter', playVideo, {passive:true});
+      card.addEventListener('mouseleave', hideVideo, {passive:true});
+      card.addEventListener('focusin', playVideo);
+      card.addEventListener('focusout', hideVideo);
+    } else {
+      // Mobile: الضغط على الشارة أو الكارت
+      const toggle = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!playing) playVideo();
+        else hideVideo();
+      };
+      if (badge) {
+        badge.style.cursor = 'pointer';
+        badge.style.pointerEvents = 'auto';
+        badge.addEventListener('click', toggle);
+      }
+      // ضغطة مطولة على الكارت نفسه في الموبايل تشغل الفيديو
+      let touchTimer = null;
+      card.addEventListener('touchstart', () => {
+        touchTimer = setTimeout(playVideo, 300);
+      }, {passive:true});
+      card.addEventListener('touchend', () => {
+        clearTimeout(touchTimer);
+      }, {passive:true});
+    }
+
+    // لو الفيديو فشل، اخفي الشارة والفيديو
+    video.addEventListener('error', () => {
+      video.style.display = 'none';
+      if (badge) badge.style.display = 'none';
+      card.classList.remove('has-video');
+    });
+
+    // IntersectionObserver — وقف الفيديو لو خرج من الشاشة (توفير موارد)
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting && playing) hideVideo();
+      });
+    }, {threshold:0.1});
+    io.observe(card);
+  });
+}
+
+// شغّل بعد كل رندر + مرة أولى
+document.addEventListener('rk:projects-rendered', () => {
+  requestAnimationFrame(initCardVideos);
+});
+document.addEventListener('DOMContentLoaded', initCardVideos);
+setTimeout(initCardVideos, 800);
+
 /* ─── Initial render — interior only ─── */
 renderProjects(null, '[data-work-grid="interior"]');
 renderProjects(null, '[data-work-grid="exterior"]');
@@ -119,6 +241,11 @@ renderProjects(null, '[data-featured]');
 
 /* ─── Build filter bars ─── */
 buildFilterBar(null);
+
+// حاول مرة تانية بعد تحميل projects-data
+setTimeout(() => {
+  initCardVideos();
+}, 1500);
 
 /* ═══════════════════════════════════════════════
    PROJECT DETAIL PAGE
@@ -172,8 +299,9 @@ buildFilterBar(null);
   /* Cover */
   const coverEl = page.querySelector('[data-p-cover]');
   if (coverEl && project.cover) {
+    const encCover = (()=>{ try{ return encodeURI(project.cover).replace(/&/g,'%26'); }catch(e){return project.cover;} })();
     coverEl.innerHTML = `
-      <img src="${project.cover}" alt="${project.title}"
+      <img src="${encCover}" alt="${project.title}"
         style="width:100%;display:block;max-height:70vh;object-fit:cover;"
         loading="eager">`;
   }
@@ -221,13 +349,15 @@ buildFilterBar(null);
 
     let imageIdx = 0; /* track index within images only for lightbox */
 
+    const enc2 = (s) => { try { return encodeURI(s).replace(/&/g,'%26').replace(/#/g,'%23'); } catch(e){ return s; } };
+
     galleryEl.innerHTML = items.map((src, i) => {
       if (isVideo(src)) {
         return `
           <div style="break-inside:avoid;margin-bottom:16px;overflow:hidden;
             border:1px solid var(--line);border-radius:8px;background:var(--bg-3);">
             <video
-              src="${src}"
+              src="${enc2(src)}"
               style="width:100%;height:auto;display:block;"
               autoplay muted loop playsinline
               onerror="this.closest('div').style.display='none'">
@@ -242,7 +372,7 @@ buildFilterBar(null);
             onmouseenter="this.style.borderColor='var(--gold)'"
             onmouseleave="this.style.borderColor='var(--line)'"
             onclick="window.__openLightbox && window.__openLightbox(${lbIndex})">
-            <img src="${src}" alt="${project.title} — ${i + 1}"
+            <img src="${enc2(src)}" alt="${project.title} — ${i + 1}"
               loading="${i < 4 ? 'eager' : 'lazy'}"
               style="width:100%;height:auto;display:block;
                 transition:transform 0.5s,filter 0.35s;filter:brightness(0.88);"

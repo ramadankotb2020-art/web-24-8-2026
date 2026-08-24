@@ -652,7 +652,7 @@ button:focus:not(:focus-visible) { outline: none; }
   margin: 0;
 }
 
-/* Video Support */
+/* Video Support — إصلاح شامل للكروت */
 .project-video {
   position: absolute;
   inset: 0;
@@ -660,28 +660,55 @@ button:focus:not(:focus-visible) { outline: none; }
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.65s var(--ease-out), filter 0.4s;
-  filter: brightness(0.9) saturate(0.95);
   background: #111;
   opacity: 0;
-  transition: opacity 0.4s, transform 0.65s var(--ease-out), filter 0.4s;
+  z-index: 1;
+  transition: opacity 0.4s ease, transform 0.65s var(--ease-out), filter 0.4s;
+  filter: brightness(0.95) saturate(1);
+  pointer-events: none;
 }
-.project-video.rk-video-ready { opacity: 1; }
+.project-video.rk-video-ready,
+.project-card.has-video:hover .project-video,
+.project-card.has-video.is-playing .project-video {
+  opacity: 1;
+}
 .project-card:hover .project-video { transform: scale(1.06); filter: brightness(1); }
 .project-video-badge {
   position: absolute;
   bottom: 14px;
   right: 14px;
-  background: rgba(10,10,10,0.75);
+  background: rgba(10,10,10,0.85);
   color: var(--gold);
   font-size: 10px;
   font-weight: 700;
-  padding: 4px 11px;
+  padding: 5px 12px;
   border-radius: 20px;
-  border: 1px solid rgba(197,160,89,0.25);
-  backdrop-filter: blur(4px);
+  border: 1px solid rgba(197,160,89,0.35);
+  backdrop-filter: blur(6px);
+  z-index: 4;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+.project-video-badge:hover {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+.project-video-badge.is-playing {
+  background: var(--gold);
+  color: #000;
+}
+.project-card.has-video .project-card-media::after {
   z-index: 2;
-  pointer-events: none;
+}
+.project-card.has-video .project-category-badge {
+  z-index: 5;
+}
+.project-card.has-video .project-card-cta {
+  z-index: 5;
 }
 
 /* ─── Filter Bar ─── */
