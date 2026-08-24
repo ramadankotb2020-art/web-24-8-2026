@@ -130,8 +130,19 @@ function buildFilterBar(discipline) {
   });
 }
 
-/* ─── Card Video Hover Engine — إصلاح شامل ─── */
+/* ─── Card Video Hover Engine — إصلاح شامل للتعليق والموبايل ─── */
+let activeCardVideo = null;
+
 function initCardVideos() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (prefersReducedMotion || saveData) {
+    // لا تشغل فيديوهات في وضع تقليل الحركة أو توفير البيانات
+    document.querySelectorAll('.project-video-badge').forEach(b => b.style.display = 'none');
+    document.querySelectorAll('.project-video').forEach(v => v.style.display = 'none');
+    return;
+  }
+
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const cards = document.querySelectorAll('.project-card.has-video');
   cards.forEach(card => {
@@ -142,85 +153,155 @@ function initCardVideos() {
     const badge = card.querySelector('.project-video-badge');
     if (!video) return;
 
-    // تأكد من muted للـ autoplay policy
     video.muted = true;
     video.playsInline = true;
+    video.setAttribute('playsinline','');
+    video.setAttribute('webkit-playsinline','');
 
-    let playing = false;
+    let isPlaying = false;
+
     const showVideo = () => {
       video.style.opacity = '1';
       video.classList.add('rk-video-ready');
       if (img) img.style.opacity = '0';
-      if (badge) badge.textContent = '❚❚ إيقاف';
+      if (badge) {
+        badge.textContent = '❚❚ إيقاف';
+        badge.classList.add('is-playing');
+      }
+      card.classList.add('is-playing');
     };
     const hideVideo = () => {
+      if (!isPlaying) {
+        // حتى لو مش شغال، رجع الصورة
+        video.style.opacity = '0';
+        video.classList.remove('rk-video-ready');
+        if (img) img.style.opacity = '';
+        if (badge) {
+          badge.textContent = '▶ فيديو';
+          badge.classList.remove('is-playing');
+        }
+        card.classList.remove('is-playing');
+        return;
+      }
       video.style.opacity = '0';
       video.classList.remove('rk-video-ready');
       if (img) img.style.opacity = '';
-      if (badge) badge.textContent = '▶ فيديو';
-      video.pause();
-      try { video.currentTime = 0; } catch(e){}
-      playing = false;
-    };
-    const playVideo = () => {
-      if (playing) return;
-      // حمّل لو لسه
-      if (video.readyState < 2) {
-        try { video.load(); } catch(e){}
+      if (badge) {
+        badge.textContent = '▶ فيديو';
+        badge.classList.remove('is-playing');
       }
-      const p = video.play();
-      if (p && p.then) {
-        p.then(() => { playing = true; showVideo(); }).catch(() => {
-          // autoplay blocked — حاول مرة تانية muted
-          video.muted = true;
-          video.play().then(() => { playing = true; showVideo(); }).catch(()=>{});
-        });
+      card.classList.remove('is-playing');
+      try { video.pause(); } catch(e){}
+      isPlaying = false;
+      if (activeCardVideo === video) activeCardVideo = null;
+    };
+
+    const playVideo = () => {
+      // وقف أي فيديو تاني شغال (مهم جداً لمنع التعليق)
+      if (activeCardVideo && activeCardVideo !== video) {
+        try {
+          activeCardVideo.pause();
+          activeCardVideo.style.opacity = '0';
+          activeCardVideo.classList.remove('rk-video-ready');
+          const otherCard = activeCardVideo.closest('.project-card');
+          if (otherCard) {
+            otherCard.classList.remove('is-playing');
+            const otherImg = otherCard.querySelector('.project-img');
+            if (otherImg) otherImg.style.opacity = '';
+            const otherBadge = otherCard.querySelector('.project-video-badge');
+            if (otherBadge) {
+              otherBadge.textContent = '▶ فيديو';
+              otherBadge.classList.remove('is-playing');
+            }
+          }
+        } catch(e){}
+        activeCardVideo = null;
+      }
+
+      if (isPlaying) return;
+      activeCardVideo = video;
+
+      // لو الفيديو لسه ما حملش metadata، استنى canplay
+      const doPlay = () => {
+        const p = video.play();
+        if (p && p.then) {
+          p.then(() => {
+            isPlaying = true;
+            showVideo();
+          }).catch(err => {
+            console.log('video play blocked', err);
+            // حاول مرة تانية
+            video.muted = true;
+            video.play().then(()=>{ isPlaying=true; showVideo(); }).catch(()=>{ activeCardVideo=null; });
+          });
+        } else {
+          isPlaying = true;
+          showVideo();
+        }
+      };
+
+      if (video.readyState >= 2) {
+        doPlay();
       } else {
-        playing = true;
-        showVideo();
+        // استنى لحد ما يبقى جاهز
+        video.addEventListener('canplay', function onCanPlay() {
+          video.removeEventListener('canplay', onCanPlay);
+          doPlay();
+        }, {once:true});
+        try { video.load(); } catch(e){}
+        // fallback: حاول تشغيل بعد 300ms حتى لو لسه
+        setTimeout(()=>{ if (!isPlaying && video.readyState>=1) doPlay(); }, 300);
       }
     };
 
+    // Desktop
     if (!isTouch) {
-      // Desktop hover
       card.addEventListener('mouseenter', playVideo, {passive:true});
       card.addEventListener('mouseleave', hideVideo, {passive:true});
+      // لو المستخدم لمس الكارت بالكيبورد
       card.addEventListener('focusin', playVideo);
       card.addEventListener('focusout', hideVideo);
     } else {
-      // Mobile: الضغط على الشارة أو الكارت
+      // Mobile — الشارة هي اللي تشغل
       const toggle = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (!playing) playVideo();
+        if (!isPlaying) playVideo();
         else hideVideo();
       };
       if (badge) {
-        badge.style.cursor = 'pointer';
-        badge.style.pointerEvents = 'auto';
-        badge.addEventListener('click', toggle);
+        badge.addEventListener('click', toggle, {passive:false});
       }
-      // ضغطة مطولة على الكارت نفسه في الموبايل تشغل الفيديو
-      let touchTimer = null;
-      card.addEventListener('touchstart', () => {
-        touchTimer = setTimeout(playVideo, 300);
-      }, {passive:true});
-      card.addEventListener('touchend', () => {
-        clearTimeout(touchTimer);
-      }, {passive:true});
+      // ضغطة على الكارت نفسه في الموبايل = تشغيل (مع منع الانتقال لو كان فيديو)
+      card.addEventListener('click', (e) => {
+        // لو فيديو شغال، لا تنتقل لصفحة المشروع
+        if (isPlaying) {
+          e.preventDefault();
+          hideVideo();
+        } else if (isTouch && video) {
+          // أول ضغطة تشغل الفيديو بدل ما تفتح المشروع (تجربة أفضل)
+          // نستخدم badge فقط، لكن لو المستخدم ضغط على الصورة، شغل الفيديو
+          const isBadge = e.target.closest('.project-video-badge');
+          if (!isBadge) {
+            // شغل الفيديو بدل الانتقال
+            e.preventDefault();
+            playVideo();
+          }
+        }
+      }, {passive:false});
     }
 
-    // لو الفيديو فشل، اخفي الشارة والفيديو
     video.addEventListener('error', () => {
+      console.log('video error', video.src);
       video.style.display = 'none';
       if (badge) badge.style.display = 'none';
       card.classList.remove('has-video');
     });
 
-    // IntersectionObserver — وقف الفيديو لو خرج من الشاشة (توفير موارد)
+    // وقف الفيديو لو خرج من الشاشة
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (!en.isIntersecting && playing) hideVideo();
+        if (!en.isIntersecting && isPlaying) hideVideo();
       });
     }, {threshold:0.1});
     io.observe(card);
