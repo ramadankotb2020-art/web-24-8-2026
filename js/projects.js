@@ -130,6 +130,97 @@ function buildFilterBar(discipline) {
   });
 }
 
+/* ─── Card Image Slideshow — كل كارت يعرض صور مشروعه بالتناوب ─── */
+function initCardSlideshow() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return; // احترام تقليل الحركة
+
+  const enc = (s) => { try { return encodeURI(s).replace(/&/g,'%26').replace(/#/g,'%23'); } catch(e){ return s; } };
+  const data = window.projectsData || window.PROJECTS_FALLBACK || [];
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (card.dataset.rkSlideBound) return;
+    const href = card.getAttribute('href') || '';
+    const m = href.match(/[?&]id=([^&]+)/);
+    if (!m) return;
+    let id='';
+    try { id = decodeURIComponent(m[1]); } catch(e){ id=m[1]; }
+    const project = data.find(p => String(p.id) === String(id));
+    if (!project) return;
+
+    // جمع صور المشروع فقط (webp/jpg/png) بدون فيديو
+    const raw = [project.cover, ...(project.gallery||[])].filter(Boolean).filter(s => !/\.mp4$/i.test(s));
+    const uniq = [...new Set(raw)].filter(s => /\.webp|\.jpg|\.png$/i.test(s));
+    if (uniq.length <= 1) return; // مفيش داعي للسلايد لو صورة واحدة
+
+    card.dataset.rkSlideBound = '1';
+    const img = card.querySelector('.project-img');
+    if (!img) return;
+
+    let idx = 0; // cover هو 0
+    let timer = null;
+    let isHovered = false;
+    let isVideoPlaying = false;
+
+    // مراقبة حالة الفيديو
+    const video = card.querySelector('video[data-rk-card-video]');
+    const observerVideo = new MutationObserver(() => {
+      isVideoPlaying = card.classList.contains('is-playing');
+    });
+    observerVideo.observe(card, {attributes:true, attributeFilter:['class']});
+
+    const showNext = () => {
+      if (isHovered || isVideoPlaying) return;
+      if (document.hidden) return;
+      idx = (idx + 1) % uniq.length;
+      const nextSrc = enc(uniq[idx]);
+      // preload
+      const pre = new Image();
+      pre.onload = () => {
+        img.style.transition = 'opacity 0.6s ease, transform 0.65s var(--ease-out)';
+        img.style.opacity = '0';
+        setTimeout(() => {
+          if (isVideoPlaying || isHovered) {
+            img.style.opacity = '';
+            return;
+          }
+          img.src = nextSrc;
+          img.style.opacity = '1';
+        }, 300);
+      };
+      pre.onerror = () => {};
+      pre.src = nextSrc;
+    };
+
+    const start = () => {
+      if (timer) return;
+      // كل 3.5 ثانية صورة جديدة، مع تأخير عشوائي بسيط عشان الكروت ما تتغيرش كلها مع بعض
+      const delay = 3500 + Math.random()*1500;
+      timer = setInterval(showNext, delay);
+    };
+    const stop = () => { clearInterval(timer); timer=null; };
+
+    // ابدأ فقط لما الكارت يدخل الشاشة
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) start();
+        else stop();
+      });
+    }, {threshold:0.15});
+    io.observe(card);
+
+    // وقف السلايد عند hover (عشان الفيديو يشتغل)
+    card.addEventListener('mouseenter', () => { isHovered = true; stop(); }, {passive:true});
+    card.addEventListener('mouseleave', () => { isHovered = false; start(); }, {passive:true});
+    card.addEventListener('focusin', () => { isHovered = true; stop(); });
+    card.addEventListener('focusout', () => { isHovered = false; start(); });
+
+    // لو المستخدم في وضع توفير البيانات، لا تشغل سلايد
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData) stop();
+  });
+}
+
 /* ─── Card Video Hover Engine — إصلاح شامل للتعليق والموبايل ─── */
 let activeCardVideo = null;
 
@@ -310,10 +401,19 @@ function initCardVideos() {
 
 // شغّل بعد كل رندر + مرة أولى
 document.addEventListener('rk:projects-rendered', () => {
-  requestAnimationFrame(initCardVideos);
+  requestAnimationFrame(() => {
+    initCardVideos();
+    initCardSlideshow();
+  });
 });
-document.addEventListener('DOMContentLoaded', initCardVideos);
-setTimeout(initCardVideos, 800);
+document.addEventListener('DOMContentLoaded', () => {
+  initCardVideos();
+  initCardSlideshow();
+});
+setTimeout(() => {
+  initCardVideos();
+  initCardSlideshow();
+}, 800);
 
 /* ─── Initial render — interior only ─── */
 renderProjects(null, '[data-work-grid="interior"]');
@@ -326,6 +426,7 @@ buildFilterBar(null);
 // حاول مرة تانية بعد تحميل projects-data
 setTimeout(() => {
   initCardVideos();
+  initCardSlideshow();
 }, 1500);
 
 /* ═══════════════════════════════════════════════
