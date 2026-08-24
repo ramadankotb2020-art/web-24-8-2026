@@ -11,6 +11,7 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/exterior/بنزية توتال سمنود/بنزية توتال سمنود (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/exterior/بنزية توتال سمنود/cover.mp4",
       "images/projects-by-name/exterior/بنزية توتال سمنود/بنزية توتال سمنود (2).webp",
       "images/projects-by-name/exterior/بنزية توتال سمنود/بنزية توتال سمنود (3).webp",
       "images/projects-by-name/exterior/بنزية توتال سمنود/بنزية توتال سمنود (4).webp",
@@ -20,7 +21,7 @@ const PROJECTS_FALLBACK = [
       "images/projects-by-name/exterior/بنزية توتال سمنود/بنزية توتال سمنود (8).webp",
       "images/projects-by-name/exterior/بنزية توتال سمنود/بنزية توتال سمنود (9).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/exterior/بنزية توتال سمنود/cover.mp4",
     "excerpt": "مشروع بنزية توتال سمنود",
     "description": "مشروع بنزية توتال سمنود.",
     "idea": "",
@@ -66,10 +67,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/حمام ماستر الاسكندريه/حمام ماستر الاسكندريه (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/حمام ماستر الاسكندريه/cover.mp4",
       "images/projects-by-name/interior/حمام ماستر الاسكندريه/حمام ماستر الاسكندريه (2).webp",
       "images/projects-by-name/interior/حمام ماستر الاسكندريه/حمام ماستر الاسكندريه (3).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/حمام ماستر الاسكندريه/cover.mp4",
     "excerpt": "تصميم حمام بخامات عصرية سهلة التنظيف، مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "description": "تصميم حمام بخامات عصرية سهلة التنظيف، مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "idea": "",
@@ -117,11 +119,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/ريبسشن الشروق/ريبسشن الشروق (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/ريبسشن الشروق/cover.mp4",
       "images/projects-by-name/interior/ريبسشن الشروق/ريبسشن الشروق (2).png",
       "images/projects-by-name/interior/ريبسشن الشروق/ريبسشن الشروق (3).png",
       "images/projects-by-name/interior/ريبسشن الشروق/ريبسشن الشروق (4).png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/ريبسشن الشروق/cover.mp4",
     "excerpt": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم صالة استقبال تجمع بين البساطة والدفء دون إثقال المساحة. اعتمدنا ",
     "description": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم صالة استقبال تجمع بين البساطة والدفء دون إثقال المساحة. اعتمدنا على تناغم الألوان المحايدة، إضاءة مخفية بالأسقف الجبسية، وقطع أثاث مختارة بعناية لتمنح إحساسًا بالرحابة رغم المساحة المحدودة.",
     "idea": "الفكرة التصميمية قامت على تبسيط الخطوط وتوزيع الإضاءة بشكل يخلق طبقات بصرية هادئة، مع لوحات ديكورية هندسية تكسر رتابة الحائط الرئيسي وتمنح الصالة طابعًا مميزًا.",
@@ -149,12 +152,13 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/ريسبشن  مع مطبخ امريكا مدينة  بدر (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/cover.mp4",
       "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/ريسبشن  مع مطبخ امريكا مدينة  بدر (2).png",
       "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/ريسبشن  مع مطبخ امريكا مدينة  بدر (3).png",
       "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/ريسبشن  مع مطبخ امريكا مدينة  بدر (4).png",
       "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/ريسبشن  مع مطبخ امريكا مدينة  بدر (5).png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/ريسبشن & مطبخ امريكا مدينة  بدر/cover.mp4",
     "excerpt": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان",
     "description": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان",
     "idea": "",
@@ -177,10 +181,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/ريسبشن طنطا/ريسبشن طنطا (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/ريسبشن طنطا/cover.mp4",
       "images/projects-by-name/interior/ريسبشن طنطا/ريسبشن طنطا (2).webp",
       "images/projects-by-name/interior/ريسبشن طنطا/ريسبشن طنطا (3).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/ريسبشن طنطا/cover.mp4",
     "excerpt": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم صالة استقبال تجمع بين البساطة والدفء دون إثقال المساحة. اعتمدنا ",
     "description": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم صالة استقبال تجمع بين البساطة والدفء دون إثقال المساحة. اعتمدنا على تناغم الألوان المحايدة، إضاءة مخفية بالأسقف الجبسية، وقطع أثاث مختارة بعناية لتمنح إحساسًا بالرحابة رغم المساحة المحدودة.",
     "idea": "الفكرة التصميمية قامت على تبسيط الخطوط وتوزيع الإضاءة بشكل يخلق طبقات بصرية هادئة، مع لوحات ديكورية هندسية تكسر رتابة الحائط الرئيسي وتمنح الصالة طابعًا مميزًا.",
@@ -208,11 +213,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/شركة MEEM مكاتب اداريه/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/شركة MEEM مكاتب اداريه/cover.mp4",
       "images/projects-by-name/interior/شركة MEEM مكاتب اداريه/شركة ميم (1).webp",
       "images/projects-by-name/interior/شركة MEEM مكاتب اداريه/شركة ميم (2).webp",
       "images/projects-by-name/interior/شركة MEEM مكاتب اداريه/شركة ميم (3).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/شركة MEEM مكاتب اداريه/cover.mp4",
     "excerpt": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم دور اداري يشمل مكاتب ادارية وغرفة اجتماعات",
     "description": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم دور اداري يشمل مكاتب ادارية وغرفة اجتماعات",
     "idea": "",
@@ -235,11 +241,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/شقة عائلية — مدينة بدر/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/شقة عائلية — مدينة بدر/cover.mp4",
       "images/projects-by-name/interior/شقة عائلية — مدينة بدر/028-photo.webp",
       "images/projects-by-name/interior/شقة عائلية — مدينة بدر/18-photo.webp",
       "images/projects-by-name/interior/شقة عائلية — مدينة بدر/27-photo.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/شقة عائلية — مدينة بدر/cover.mp4",
     "excerpt": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم صالة استقبال تجمع بين البساطة والدفء دون إثقال المساحة. اعتمدنا ",
     "description": "شقة بمساحة 80 مترًا سُلّمت على المسطح، وكان الهدف تصميم صالة استقبال تجمع بين البساطة والدفء دون إثقال المساحة. اعتمدنا على تناغم الألوان المحايدة، إضاءة مخفية بالأسقف الجبسية، وقطع أثاث مختارة بعناية لتمنح إحساسًا بالرحابة رغم المساحة المحدودة.",
     "idea": "الفكرة التصميمية قامت على تبسيط الخطوط وتوزيع الإضاءة بشكل يخلق طبقات بصرية هادئة، مع لوحات ديكورية هندسية تكسر رتابة الحائط الرئيسي وتمنح الصالة طابعًا مميزًا.",
@@ -267,10 +274,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/شقة عصرية — الشروق/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/شقة عصرية — الشروق/cover.mp4",
       "images/projects-by-name/interior/شقة عصرية — الشروق/1 (1).webp",
       "images/projects-by-name/interior/شقة عصرية — الشروق/1 (2).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/شقة عصرية — الشروق/cover.mp4",
     "excerpt": "مشروع بمساحة 120 مترًا في الشروق تضمن تصميم صالة معيشة متصلة بركن السفرة. اخترنا لوحة ألوان داكنة هادئة تعكس ذوقًا رصينً",
     "description": "مشروع بمساحة 120 مترًا في الشروق تضمن تصميم صالة معيشة متصلة بركن السفرة. اخترنا لوحة ألوان داكنة هادئة تعكس ذوقًا رصينًا، مع تفاصيل إضاءة معلّقة فوق طاولة السفرة تمنح المكان طابعًا احتفاليًا في المناسبات العائلية.",
     "idea": "التصميم يعتمد على الفصل البصري بين منطقتي الجلوس والسفرة عبر اختلاف الإضاءة ودرجات اللون، مع الحفاظ على تدفق بصري واحد يجمع المساحتين في مشهد متكامل.",
@@ -332,11 +340,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/صالة استقبال بسيطة — عين شمس/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/صالة استقبال بسيطة — عين شمس/cover.mp4",
       "images/projects-by-name/interior/صالة استقبال بسيطة — عين شمس/1 (3).webp",
       "images/projects-by-name/interior/صالة استقبال بسيطة — عين شمس/1 (4).webp",
       "images/projects-by-name/interior/صالة استقبال بسيطة — عين شمس/1 (5).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/صالة استقبال بسيطة — عين شمس/cover.mp4",
     "excerpt": "مشروع بمساحة 100 متر ركّز على تبسيط عناصر الصالة إلى أقصى درجة، مع وحدة تلفزيون بيضاء معلّقة ورفوف عرض مفتوحة، لتظل المس",
     "description": "مشروع بمساحة 100 متر ركّز على تبسيط عناصر الصالة إلى أقصى درجة، مع وحدة تلفزيون بيضاء معلّقة ورفوف عرض مفتوحة، لتظل المساحة مريحة بصريًا وسهلة الصيانة يوميًا.",
     "idea": "الاعتماد على الألوان الفاتحة والخطوط المستقيمة يمنح المساحة اتساعًا بصريًا، بينما تضيف الإضاءة الدائرية المعلّقة لمسة عصرية مميزة لسقف الصالة.",
@@ -364,11 +373,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/صالة بروح لونية جريئة — العباسية/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/صالة بروح لونية جريئة — العباسية/cover.mp4",
       "images/projects-by-name/interior/صالة بروح لونية جريئة — العباسية/1 (1).webp",
       "images/projects-by-name/interior/صالة بروح لونية جريئة — العباسية/1 (2).webp",
       "images/projects-by-name/interior/صالة بروح لونية جريئة — العباسية/1 (4).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/صالة بروح لونية جريئة — العباسية/cover.mp4",
     "excerpt": "شقة بمساحة 80 مترًا اخترنا لها لغة لونية أكثر جرأة، بحائط تركواز مقسّم بمنحنيات جبسية وقطع أثاث زرقاء ونحاسية، لتتحول ال",
     "description": "شقة بمساحة 80 مترًا اخترنا لها لغة لونية أكثر جرأة، بحائط تركواز مقسّم بمنحنيات جبسية وقطع أثاث زرقاء ونحاسية، لتتحول المساحة الصغيرة إلى صالة مفعمة بالشخصية دون أن تفقد اتزانها.",
     "idea": "الفكرة هنا معاكسة لبقية المشاريع الهادئة: استخدام اللون كعنصر تصميمي رئيسي، مع ضبط باقي العناصر (الأرضيات، الستائر) بدرجات محايدة لتبقى الجرأة اللونية متحكّمًا فيها.",
@@ -421,12 +431,13 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/cover.mp4",
       "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/02-photo.png",
       "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/03-photo.png",
       "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/22-photo.png",
       "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/23-photo.png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/غرفة نوم رئيسية  شبابي/cover.mp4",
     "excerpt": "مقترح تصميمي آخر لغرفة نوم رئيسية، بتوزيع مختلف للأثاث ولمسة ألوان عصرية تمنح الغرفة طابعًا مختلفًا.",
     "description": "مقترح تصميمي آخر لغرفة نوم رئيسية، بتوزيع مختلف للأثاث ولمسة ألوان عصرية تمنح الغرفة طابعًا مختلفًا.",
     "idea": "",
@@ -447,12 +458,13 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/غرفة نوم ماستر - بنها/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/غرفة نوم ماستر - بنها/cover.mp4",
       "images/projects-by-name/interior/غرفة نوم ماستر - بنها/1 (1).png",
       "images/projects-by-name/interior/غرفة نوم ماستر - بنها/1 (3).png",
       "images/projects-by-name/interior/غرفة نوم ماستر - بنها/1 (4).png",
       "images/projects-by-name/interior/غرفة نوم ماستر - بنها/1 (6.png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/غرفة نوم ماستر - بنها/cover.mp4",
     "excerpt": "غرفة نوم رئيسية ضمن شقة بمساحة 150 مترًا، صُممت بلمسة كلاسيكية معاصرة تجمع بين الخشب الداكن والتفاصيل الذهبية الخفيفة. ط",
     "description": "غرفة نوم رئيسية ضمن شقة بمساحة 150 مترًا، صُممت بلمسة كلاسيكية معاصرة تجمع بين الخشب الداكن والتفاصيل الذهبية الخفيفة. طاولة تسريحة مطلة على النافذة، وستائر مزدوجة تمنح الغرفة خصوصية وإحساسًا فندقيًا.",
     "idea": "التصميم يوازن بين الطابع الكلاسيكي في القطع الخشبية المفرّغة والإحساس المعاصر في اختيار الألوان الترابية والإضاءة المخفية أعلى تجهيزة السرير.",
@@ -480,9 +492,10 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/غرفة نوم ماستر الرحاب/غرفة نوم ماستر الرحاب (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/غرفة نوم ماستر الرحاب/cover.mp4",
       "images/projects-by-name/interior/غرفة نوم ماستر الرحاب/غرفة نوم ماستر الرحاب (2).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/غرفة نوم ماستر الرحاب/cover.mp4",
     "excerpt": "غرفة نوم رئيسية ضمن شقة بمساحة 150 مترًا، صُممت بلمسة كلاسيكية معاصرة تجمع بين الخشب الداكن والتفاصيل الذهبية الخفيفة. ط",
     "description": "غرفة نوم رئيسية ضمن شقة بمساحة 150 مترًا، صُممت بلمسة كلاسيكية معاصرة تجمع بين الخشب الداكن والتفاصيل الذهبية الخفيفة. طاولة تسريحة مطلة على النافذة، وستائر مزدوجة تمنح الغرفة خصوصية وإحساسًا فندقيًا.",
     "idea": "التصميم يوازن بين الطابع الكلاسيكي في القطع الخشبية المفرّغة والإحساس المعاصر في اختيار الألوان الترابية والإضاءة المخفية أعلى تجهيزة السرير.",
@@ -510,12 +523,13 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/غرفة نوم ومعيشة التجمع (5).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/cover.mp4",
       "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/غرفة نوم ومعيشة التجمع (6).png",
       "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/غرفة نوم ومعيشة التجمع (7).png",
       "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/غرفة نوم ومعيشة التجمع (8).png",
       "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/غرفة نوم ومعيشة التجمع (9).png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/غرفة نوم ومعيشة التجمع/cover.mp4",
     "excerpt": "غرفة نوم رئيسية ضمن شقة بمساحة 150 مترًا، صُممت بلمسة مودرن معاصرة تجمع بين الخشب الداكن والتفاصيل الذهبية الخفيفة. طاول",
     "description": "غرفة نوم رئيسية ضمن شقة بمساحة 150 مترًا، صُممت بلمسة مودرن معاصرة تجمع بين الخشب الداكن والتفاصيل الذهبية الخفيفة. طاولة تسريحة مطلة على النافذة، وستائر مزدوجة تمنح الغرفة خصوصية وإحساسًا فندقيًا.",
     "idea": "التصميم يوازن بين الطابع الكلاسيكي في القطع الخشبية المفرّغة والإحساس المعاصر في اختيار الألوان الترابية والإضاءة المخفية أعلى تجهيزة السرير.",
@@ -543,12 +557,13 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/كتالوج حمام ماستر/حمام ماستر  (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/كتالوج حمام ماستر/cover.mp4",
       "images/projects-by-name/interior/كتالوج حمام ماستر/حمام ماستر  (2).jpg",
       "images/projects-by-name/interior/كتالوج حمام ماستر/حمام ماستر  (3).png",
       "images/projects-by-name/interior/كتالوج حمام ماستر/حمام ماستر  (4).png",
       "images/projects-by-name/interior/كتالوج حمام ماستر/حمام ماستر  (5).png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/كتالوج حمام ماستر/cover.mp4",
     "excerpt": "تصميم حمام بخامات عصرية سهلة التنظيف، مع كابينة شاور مع بديل الخشب مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "description": "تصميم حمام بخامات عصرية سهلة التنظيف، مع كابينة شاور مع بديل الخشب مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "idea": "",
@@ -569,13 +584,14 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/كيدز أريا السعوديه/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/كيدز أريا السعوديه/cover.mp4",
       "images/projects-by-name/interior/كيدز أريا السعوديه/04-photo.png",
       "images/projects-by-name/interior/كيدز أريا السعوديه/06-photo.png",
       "images/projects-by-name/interior/كيدز أريا السعوديه/07-photo.png",
       "images/projects-by-name/interior/كيدز أريا السعوديه/08-photo.png",
       "images/projects-by-name/interior/كيدز أريا السعوديه/12-photo.png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/كيدز أريا السعوديه/cover.mp4",
     "excerpt": "تصميم ركن أطفال مخصص للعب والأنشطة، بألوان مبهجة وعناصر آمنة تراعي طبيعة استخدام الأطفال للمساحة.",
     "description": "تصميم ركن أطفال مخصص للعب والأنشطة، بألوان مبهجة وعناصر آمنة تراعي طبيعة استخدام الأطفال للمساحة.",
     "idea": "",
@@ -596,10 +612,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ  نيو مودرن/03-photo.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ  نيو مودرن/cover.mp4",
       "images/projects-by-name/interior/مطبخ  نيو مودرن/09-photo.webp",
       "images/projects-by-name/interior/مطبخ  نيو مودرن/10-photo.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ  نيو مودرن/cover.mp4",
     "excerpt": "تصميم مطبخ بطابع كلاسيك - بخطوط بسيطة ووحدات عملية تناسب الاستخدام اليومي.",
     "description": "تصميم مطبخ بطابع كلاسيك - بخطوط بسيطة ووحدات عملية تناسب الاستخدام اليومي.",
     "idea": "",
@@ -621,10 +638,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ -  الشروق/12-photo (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ -  الشروق/cover.mp4",
       "images/projects-by-name/interior/مطبخ -  الشروق/12-photo (2).webp",
       "images/projects-by-name/interior/مطبخ -  الشروق/12-photo (3).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ -  الشروق/cover.mp4",
     "excerpt": "تصميم مطبخ كلاسيكى يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "description": "تصميم مطبخ كلاسيكى يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "idea": "",
@@ -645,12 +663,13 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ صغير/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ صغير/cover.mp4",
       "images/projects-by-name/interior/مطبخ صغير/PHOTO- (1).png",
       "images/projects-by-name/interior/مطبخ صغير/PHOTO- (2).png",
       "images/projects-by-name/interior/مطبخ صغير/PHOTO- (3).png",
       "images/projects-by-name/interior/مطبخ صغير/PHOTO- (4).png"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ صغير/cover.mp4",
     "excerpt": "تصميم مطبخ كلاسيكى يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "description": "تصميم مطبخ كلاسيكى يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "idea": "",
@@ -671,10 +690,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ عصري/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ عصري/cover.mp4",
       "images/projects-by-name/interior/مطبخ عصري/13-photo.webp",
       "images/projects-by-name/interior/مطبخ عصري/15-photo.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ عصري/cover.mp4",
     "excerpt": "تصميم مطبخ عصري يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "description": "تصميم مطبخ عصري يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "idea": "",
@@ -695,10 +715,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ كلاسيكي/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ كلاسيكي/cover.mp4",
       "images/projects-by-name/interior/مطبخ كلاسيكي/08-photo.webp",
       "images/projects-by-name/interior/مطبخ كلاسيكي/17-photo.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ كلاسيكي/cover.mp4",
     "excerpt": "تصميم مطبخ كلاسيكى يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "description": "تصميم مطبخ كلاسيكى يركّز على العملية في التوزيع، مع وحدات تخزين مدروسة وخامات سهلة الصيانة.",
     "idea": "",
@@ -719,10 +740,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ مودرن/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ مودرن/cover.mp4",
       "images/projects-by-name/interior/مطبخ مودرن/05-photo.webp",
       "images/projects-by-name/interior/مطبخ مودرن/06-photo.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ مودرن/cover.mp4",
     "excerpt": "تصميم مطبخ بطابع مودرن، بخطوط بسيطة ووحدات عملية تناسب الاستخدام اليومي.",
     "description": "تصميم مطبخ بطابع مودرن، بخطوط بسيطة ووحدات عملية تناسب الاستخدام اليومي.",
     "idea": "",
@@ -744,9 +766,10 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مطبخ نيو كلاسيكي/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مطبخ نيو كلاسيكي/cover.mp4",
       "images/projects-by-name/interior/مطبخ نيو كلاسيكي/12-photo.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مطبخ نيو كلاسيكي/cover.mp4",
     "excerpt": "تصميم مطبخ نيو كلاسيك بخطوط بسيطة ووحدات عملية تناسب الاستخدام اليومي.",
     "description": "تصميم مطبخ نيو كلاسيك بخطوط بسيطة ووحدات عملية تناسب الاستخدام اليومي.",
     "idea": "",
@@ -768,9 +791,10 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/معرض النخبة  للسيارات السعوديه/معرض النخبة  السيارات (1) السعوديه.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/معرض النخبة  للسيارات السعوديه/cover.mp4",
       "images/projects-by-name/interior/معرض النخبة  للسيارات السعوديه/معرض النخبة  السيارات (2) السعوديه.webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/معرض النخبة  للسيارات السعوديه/cover.mp4",
     "excerpt": "مشروع معرض النخبة للسيارات",
     "description": "مشروع معرض النخبة للسيارات.",
     "idea": "",
@@ -789,10 +813,11 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مكتب اداري - الحي السابع/مكتب اداري الحي السابع (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مكتب اداري - الحي السابع/cover.mp4",
       "images/projects-by-name/interior/مكتب اداري - الحي السابع/مكتب اداري الحي السابع (2).webp",
       "images/projects-by-name/interior/مكتب اداري - الحي السابع/مكتب اداري الحي السابع (3).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مكتب اداري - الحي السابع/cover.mp4",
     "excerpt": "مشروع مكتب اداري",
     "description": "مشروع مكتب اداري.",
     "idea": "",
@@ -811,11 +836,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/مكتب حسابات-  مدينة نصر/مكتب حسابات مدينة نصر (1).webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/مكتب حسابات-  مدينة نصر/cover.mp4",
       "images/projects-by-name/interior/مكتب حسابات-  مدينة نصر/مكتب حسابات مدينة نصر (2).webp",
       "images/projects-by-name/interior/مكتب حسابات-  مدينة نصر/مكتب حسابات مدينة نصر (3).webp",
       "images/projects-by-name/interior/مكتب حسابات-  مدينة نصر/مكتب حسابات مدينة نصر (4).webp"
     ],
-    "video": null,
+    "video": "images/projects-by-name/interior/مكتب حسابات-  مدينة نصر/cover.mp4",
     "excerpt": "مشروع مكتب حسابات",
     "description": "مشروع مكتب حسابات.",
     "idea": "",
