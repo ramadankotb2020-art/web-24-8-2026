@@ -112,10 +112,9 @@ function buildFilterBar(discipline) {
   });
 }
 
-/* ─── Initial render ─── */
+/* ─── Initial render — interior only ─── */
 renderProjects(null, '[data-work-grid="interior"]');
 renderProjects(null, '[data-work-grid="exterior"]');
-renderProjects(null, '[data-work-grid="graphic"]');
 renderProjects(null, '[data-featured]');
 
 /* ─── Build filter bars ─── */
@@ -134,8 +133,7 @@ buildFilterBar(null);
 
   const disciplineLabels = {
     interior: 'تصميم داخلي',
-    exterior: 'تصميم خارجي ولاندسكيب',
-    graphic:  'تصميم جرافيك'
+    exterior: 'تصميم خارجي ولاندسكيب'
   };
 
   /* Update page title */
@@ -392,7 +390,7 @@ buildFilterBar(null);
   function applyAll(fade) {
     const fn = fade ? fadeToImage : setImage;
     fn(document.getElementById('parallax-img-1'), pickByHour(getCovers('interior'), 0));
-    fn(document.getElementById('parallax-img-2'), pickByHour(getCovers('graphic'),  5));
+    fn(document.getElementById('parallax-img-2'), pickByHour(getCovers('exterior'),  5));
     fn(document.getElementById('parallax-img-3'), pickByHour(getCovers('exterior'), 10));
   }
 

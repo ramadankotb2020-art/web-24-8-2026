@@ -1,5 +1,4 @@
----
-image: hero-slide-1-interior.jpg
+image: hero-slide-1-interior.webp
 tag: التصميم الداخلي والديكور
 title: أحوّل مساحتك إلى <em>تحفة معمارية</em>
 sub: تصميم داخلي سكني وتجاري — رندر 3D ومخططات تنفيذية بأعلى دقة
@@ -8,19 +7,26 @@ btn_href: interior-design.html
 dur: 6
 
 ---
-image: hero-slide-2-graphic.jpg
-tag: الجرافيك والهوية البصرية
-title: هوية تجارية <em>لا تُنسى</em>
-sub: شعارات، هويات بصرية، مطبوعات، تغليف — كل عمل قصة بصرية تعيش مع علامتك
-btn_text: تصفح أعمال الجرافيك
-btn_href: graphic-design.html
-dur: 6
-
----
-image: hero-slide-3-exterior.jpg
+image: hero-slide-3-exterior.webp
 tag: التصميم الخارجي واللاندسكيب
 title: واجهات <em>مبهرة</em> وحدائق راقية
 sub: تصميم واجهات معمارية وتنسيق حدائق — رندر خارجي احترافي
 btn_text: تصفح التصميم الخارجي
 btn_href: exterior-design.html
 dur: 6
+
+---
+video: videos/1.mp4
+tag: رمضان قطب | ستوديو التصميم الداخلي
+title: أحوّل مساحتك إلى <em>تحفة معمارية</em>
+sub: تصميم داخلي سكني وتجاري — رندر 3D ومخططات تنفيذية بأعلى دقة
+btn_text: تصفح أعمال الديكور
+btn_href: interior-design.html
+
+---
+video: videos/2.mp4
+tag: رمضان قطب | ستوديو التصميم الداخلي
+title: إبداع بلا حدود <em>في كل تفصيلة</em>
+sub: من الفكرة للتنفيذ — تصميم يعكس شخصيتك
+btn_text: تواصل معنا
+btn_href: contact.html

@@ -2,7 +2,7 @@
   'use strict';
 
   /* ══════════════════════════════════════════════════════════════
-     PARALLAX BANNERS — ديكور + جرافيك
+     PARALLAX BANNERS — ديكور داخلي وخارجي فقط
      • ديسكتوب:  فيديو خلفية (mute + loop + lazy + pause off-screen)
      • موبايل / توفير بيانات / reduced-motion: صورة (أخف)
      • الصورة بتتغير كل ساعة + fallback لو الصورة ناقصة
@@ -16,13 +16,13 @@
   const useVideo = !reduced && !saveData && !isMobile;   /* فيديو للديسكتوب بس */
 
   const elInterior = document.getElementById('parallax-img-interior');
-  const elGraphic  = document.getElementById('parallax-img-graphic');
-  if (!elInterior && !elGraphic) return;
+  const elExterior = document.getElementById('parallax-img-exterior') || document.getElementById('parallax-img-2');
+  if (!elInterior && !elExterior) return;
 
   /* فيديو لكل تخصص (تقدر تغيّر المسارات من هنا) */
   const VIDEOS = {
     interior: 'videos/hero-bg.mp4',
-    graphic:  'videos/2.mp4'
+    exterior:  'videos/1.mp4'
   };
 
   /* ─── مصدر الصور ─── */
@@ -125,7 +125,7 @@
     if (!isMobile || useVideo) return;
     const banners = [
       { img: elInterior, banner: elInterior && elInterior.closest('.parallax-banner') },
-      { img: elGraphic,  banner: elGraphic  && elGraphic.closest('.parallax-banner')  }
+      { img: elExterior, banner: elExterior && elExterior.closest('.parallax-banner') }
     ].filter(b => b.img && b.banner);
     if (!banners.length) return;
     let ticking = false;
@@ -149,13 +149,13 @@
   /* ─── Init ─── */
   function init() {
     setupBanner(elInterior, 'interior', 0);
-    setupBanner(elGraphic,  'graphic',  3);
+    setupBanner(elExterior, 'exterior', 3);
     initMobileParallax();
     /* كل ساعة: جدّد الصورة (للموبايل/الـ fallback) */
     setInterval(() => {
       if (!useVideo) {
         loadFirstAvailable(elInterior, orderedCovers('interior', 0), true);
-        loadFirstAvailable(elGraphic,  orderedCovers('graphic',  3), true);
+        loadFirstAvailable(elExterior, orderedCovers('exterior', 3), true);
       }
     }, HOUR);
   }
