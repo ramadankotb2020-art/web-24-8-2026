@@ -1,119 +1,87 @@
 /**
- * RK DESIGN Studio — Video Cover System
- * 🖥️  ديسكتوب: فيديو على الـ hover (صورة افتراضي).
- * 📱  موبايل: اضغط شارة "▶ فيديو" لتشغيل/إيقاف الفيديو (أخف داتا).
- * Lazy: الفيديو ما بيتحمّلش غير لما العميل يتفاعل. فيديو واحد بس في كل مرة.
+ * RK DESIGN Studio — Video Cover System (Interior Only) v2.1
+ * الآن projects.js هو المسؤول الأساسي عن رندر الفيديو في الكارت.
+ * هذا الملف أصبح fallback + يعالج الحالات القديمة + يضمن أن الفيديوهات
+ * اللي جاية من projects-data (حتى لو الاسم 1.mp4) تشتغل.
+ * - ديسكتوب: hover يشغل الفيديو
+ * - موبايل: ضغط على شارة "▶ فيديو" يشغل/يوقف
  */
 (function () {
     'use strict';
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
-    const slowNet  = navigator.connection && ['slow-2g','2g','3g'].includes(navigator.connection.effectiveType);
-    const skipVideo = prefersReducedMotion;  // بس لـ reduced-motion (مش لـ 3G ولا saveData)
-    const canHover  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReducedMotion) return; // احترام reduced-motion
 
-    let activeMobile = null;   // الفيديو الشغّال على الموبايل (واحد بس)
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-    function buildVideo(mp4, webm, poster, title) {
+    function attachFallback(card, project) {
+        const mediaEl = card.querySelector('.project-card-media');
+        if (!mediaEl) return;
+        // لو فيه فيديو أصلاً من projects.js، لا تضيف تاني
+        if (mediaEl.querySelector('video[data-rk-card-video], video.project-video')) return;
+
+        const mp4 = project.video || (project.gallery ? project.gallery.find(s => /\.mp4$/i.test(s)) : null);
+        if (!mp4) return;
+
+        // badge لو مش موجود
+        if (!mediaEl.querySelector('.project-video-badge')) {
+            const badge = document.createElement('span');
+            badge.className = 'project-video-badge';
+            badge.textContent = '▶ فيديو';
+            mediaEl.appendChild(badge);
+        }
+
+        const poster = project.cover || '';
         const vid = document.createElement('video');
-        vid.setAttribute('data-rk-video', '');
-        vid.className      = 'project-video';
-        vid.muted          = true;
-        vid.loop           = true;
-        vid.playsInline    = true;
-        vid.preload        = 'none';
-        vid.setAttribute('aria-hidden', 'true');
-        vid.setAttribute('tabindex', '-1');
-        if (poster) vid.poster = poster;
-        if (title)  vid.setAttribute('aria-label', title);
-        if (webm) { const s = document.createElement('source'); s.src = webm; s.type = 'video/webm'; vid.appendChild(s); }
-        if (mp4)  { const s = document.createElement('source'); s.src = mp4;  s.type = 'video/mp4';  vid.appendChild(s); }
-        return vid;
-    }
-
-    function attachVideo(mediaEl, project) {
-        const mp4    = project.video_mp4 || project.video || null;
-        const webm   = project.video_webm || null;
-        const poster = project.cover || null;
-        if (!mp4 && !webm) return;
-
-        /* شارة "▶ فيديو" */
-        const badge = document.createElement('span');
-        badge.className = 'project-video-badge';
-        badge.setAttribute('aria-hidden', 'true');
-        badge.textContent = '▶ فيديو';
-        mediaEl.appendChild(badge);
-
-        if (skipVideo) return;            /* reduced-motion / save-data / نت بطيء → صورة + شارة بس */
-
-        const vid = buildVideo(mp4, webm, poster, project.title);
+        vid.className = 'project-video';
+        vid.setAttribute('data-rk-card-video','');
+        vid.src = mp4;
+        vid.poster = poster;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
         vid.style.opacity = '0';
         vid.style.transition = 'opacity 0.45s ease';
+
         const img = mediaEl.querySelector('.project-img');
         if (img) mediaEl.insertBefore(vid, img);
         else mediaEl.prepend(vid);
-        vid.addEventListener('error', () => { vid.remove(); });
 
-        const card = mediaEl.closest('.project-card') || mediaEl;
-        let started = false;
+        // mark card
+        card.classList.add('has-video');
+        if (!card.dataset.video) card.dataset.video = mp4;
 
-        function showVideo() { vid.style.opacity = '1'; if (img) img.style.opacity = '0'; }
-        function hideVideo() { vid.style.opacity = '0'; if (img) img.style.opacity = ''; }
-
-        function play() {
-            if (!started) { started = true; vid.preload = 'metadata'; vid.load(); }
-            const p = vid.play();
-            if (p && p.then) p.then(showVideo).catch(() => {});
-            else showVideo();
-        }
-        function pause() { vid.pause(); vid.currentTime = 0; hideVideo(); }
-
-        if (canHover) {
-            /* 🖥️ ديسكتوب: hover */
-            card.addEventListener('mouseenter', play);
-            card.addEventListener('mouseleave', pause);
-            card.addEventListener('focusin', play);
-            card.addEventListener('focusout', pause);
-        } else {
-            /* 📱 موبايل: اضغط الشارة لتشغيل/إيقاف */
-            badge.style.cursor = 'pointer';
-            let on = false;
-            function toggle(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                if (activeMobile && activeMobile !== stop) { activeMobile(); }   /* وقّف أي فيديو تاني شغّال */
-                if (!on) { on = true; play(); badge.textContent = '❚❚ إيقاف'; badge.classList.add('is-playing'); activeMobile = stop; }
-                else { stop(); }
-            }
-            function stop() { on = false; pause(); badge.textContent = '▶ فيديو'; badge.classList.remove('is-playing'); if (activeMobile === stop) activeMobile = null; }
-            badge.addEventListener('click', toggle);
-            /* وقّف الفيديو لو العميل سكرل بعيد */
-            new IntersectionObserver((es) => { es.forEach(en => { if (!en.isIntersecting && on) stop(); }); }, { threshold: 0.1 })
-                .observe(card);
-        }
-    }
-
-    function initVideoCovers() {
-        if (typeof projectsData === 'undefined') return;
-        document.querySelectorAll('.project-card').forEach(card => {
-            const mediaEl = card.querySelector('.project-card-media');
-            if (!mediaEl || mediaEl.dataset.rkVideoAttached) return;
-            const href = card.getAttribute('href') || '';
-            const idMatch = href.match(/[?&]id=([^&]+)/);
-            if (!idMatch) return;
-            const project = projectsData.find(p => String(p.id) === decodeURIComponent(idMatch[1]));
-            if (!project) return;
-            if (project.video || project.video_mp4 || project.video_webm) {
-                mediaEl.dataset.rkVideoAttached = '1';
-                attachVideo(mediaEl, project);
-            }
+        vid.addEventListener('error', () => {
+            vid.style.display = 'none';
+            const b = mediaEl.querySelector('.project-video-badge');
+            if (b) b.style.display = 'none';
         });
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initVideoCovers);
-    else initVideoCovers();
-    document.addEventListener('rk:projects-rendered', initVideoCovers);
-    window.rkInitVideoCovers = initVideoCovers;
+    function initFallback() {
+        if (typeof projectsData === 'undefined' && typeof PROJECTS_FALLBACK === 'undefined') return;
+        const data = window.projectsData || window.PROJECTS_FALLBACK || [];
+        document.querySelectorAll('.project-card').forEach(card => {
+            const href = card.getAttribute('href') || '';
+            const m = href.match(/[?&]id=([^&]+)/);
+            if (!m) return;
+            let id = '';
+            try { id = decodeURIComponent(m[1]); } catch(e){ id = m[1]; }
+            const project = data.find(p => String(p.id) === String(id));
+            if (!project) return;
+            attachFallback(card, project);
+        });
+
+        // بعد إضافة fallback، شغّل محرك الفيديو الأساسي لو موجود
+        if (window.rkInitCardVideos) window.rkInitCardVideos();
+        // trigger event for projects.js engine
+        document.dispatchEvent(new CustomEvent('rk:projects-rendered-fallback'));
+    }
+
+    // استمع لنفس الأحداث
+    document.addEventListener('rk:projects-rendered', initFallback);
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initFallback, 600));
+    window.rkInitVideoCovers = initFallback;
 
 })();

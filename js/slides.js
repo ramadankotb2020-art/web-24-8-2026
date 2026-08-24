@@ -31,18 +31,6 @@ window.HERO_SLIDES = [
   /* ── صورة ٢ ── */
   {
     type:     'image',
-    image:    'images/homepage/hero-slide-2-graphic.webp',
-    tag:      'الجرافيك والهوية البصرية',
-    title:    'هوية تجارية <em>لا تُنسى</em>',
-    sub:      'شعارات، هويات بصرية، مطبوعات، تغليف — كل عمل قصة بصرية تعيش مع علامتك',
-    btn_text: 'تصفح أعمال الجرافيك',
-    btn_href: 'graphic-design.html',
-    dur:      6
-  },
-
-  /* ── صورة ٣ ── */
-  {
-    type:     'image',
     image:    'images/homepage/hero-slide-3-exterior.webp',
     tag:      'التصميم الخارجي واللاندسكيب',
     title:    'واجهات <em>مبهرة</em> وحدائق راقية',
