@@ -40,13 +40,14 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/حمام عصري/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/حمام عصري/cover.mp4",
       "images/projects-by-name/interior/حمام عصري/06-photo.webp",
       "images/projects-by-name/interior/حمام عصري/1.mp4",
       "images/projects-by-name/interior/حمام عصري/2.webp",
       "images/projects-by-name/interior/حمام عصري/20-photo.webp",
       "images/projects-by-name/interior/حمام عصري/3.webp"
     ],
-    "video": "images/projects-by-name/interior/حمام عصري/1.mp4",
+    "video": "images/projects-by-name/interior/حمام عصري/cover.mp4",
     "excerpt": "تصميم حمام بخامات عصرية سهلة التنظيف، مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "description": "تصميم حمام بخامات عصرية سهلة التنظيف، مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "idea": "",
@@ -92,13 +93,14 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/حمام ماستر الدقى/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/حمام ماستر الدقى/cover.mp4",
       "images/projects-by-name/interior/حمام ماستر الدقى/1.mp4",
       "images/projects-by-name/interior/حمام ماستر الدقى/1.webp",
       "images/projects-by-name/interior/حمام ماستر الدقى/حمام ماستر عين الدقى (1).webp",
       "images/projects-by-name/interior/حمام ماستر الدقى/حمام ماستر عين الدقى (2).webp",
       "images/projects-by-name/interior/حمام ماستر الدقى/حمام ماستر عين الدقى (4).webp"
     ],
-    "video": "images/projects-by-name/interior/حمام ماستر الدقى/1.mp4",
+    "video": "images/projects-by-name/interior/حمام ماستر الدقى/cover.mp4",
     "excerpt": "تصميم حمام بخامات عصرية سهلة التنظيف، مع كابينة شاور مع بديل الخشب مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "description": "تصميم حمام بخامات عصرية سهلة التنظيف، مع كابينة شاور مع بديل الخشب مع إضاءة هادئة تمنح المساحة إحساسًا فندقيًا مريحًا.",
     "idea": "",
@@ -306,13 +308,14 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/شقة معاصرة — جسر السويس/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/شقة معاصرة — جسر السويس/cover.mp4",
       "images/projects-by-name/interior/شقة معاصرة — جسر السويس/1 (1).png",
       "images/projects-by-name/interior/شقة معاصرة — جسر السويس/1 (4).png",
       "images/projects-by-name/interior/شقة معاصرة — جسر السويس/1 (5).png",
       "images/projects-by-name/interior/شقة معاصرة — جسر السويس/1 (6).png",
       "images/projects-by-name/interior/شقة معاصرة — جسر السويس/1.mp4"
     ],
-    "video": "images/projects-by-name/interior/شقة معاصرة — جسر السويس/1.mp4",
+    "video": "images/projects-by-name/interior/شقة معاصرة — جسر السويس/cover.mp4",
     "excerpt": "في هذا المشروع بمساحة 120 مترًا، صُمم ركن الميديا حول وحدة خشبية دافئة مؤطرة بإضاءة خطية مخفية، وقابلها حائط معرض للوحات",
     "description": "في هذا المشروع بمساحة 120 مترًا، صُمم ركن الميديا حول وحدة خشبية دافئة مؤطرة بإضاءة خطية مخفية، وقابلها حائط معرض للوحات فنية بالأبيض والأسود يمنح الصالة طابعًا معاصرًا يشبه صالات العرض.",
     "idea": "الفكرة الأساسية هي معالجة حائط التلفزيون كنقطة جذب بصرية عبر الإضاءة الخطية، مع موازنته بحائط لوحات هادئ يمنح الفراغ عمقًا وثقافة بصرية دون تشتيت.",
@@ -406,11 +409,12 @@ const PROJECTS_FALLBACK = [
     "cover": "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/01-cover.webp",
     "before": null,
     "gallery": [
+      "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/cover.mp4",
       "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/1-photo.png",
       "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/1.mp4",
       "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/11-photo.png"
     ],
-    "video": "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/1.mp4",
+    "video": "images/projects-by-name/interior/غرفة أطفال - العاشر من رمضان/cover.mp4",
     "excerpt": "تصميم غرفة نوم أطفال يجمع بين الطابع المرح والعملية، مع مساحات تخزين مدروسة.",
     "description": "تصميم غرفة نوم أطفال يجمع بين الطابع المرح والعملية، مع مساحات تخزين مدروسة.",
     "idea": "",
